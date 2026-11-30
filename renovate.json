@@ -16,10 +16,10 @@
       "customType": "jsonata",
       "fileFormat": "toml",
       "managerFilePatterns": [
-        "^gradle/libs\\.versions\\.toml$"
+        "/^gradle/libs\\.versions\\.toml$/"
       ],
       "matchStrings": [
-        "{ \"currentValue\": nodejs }"
+        "{ \"currentValue\": versions.nodejs }"
       ],
       "depNameTemplate": "node",
       "datasourceTemplate": "node-version"
