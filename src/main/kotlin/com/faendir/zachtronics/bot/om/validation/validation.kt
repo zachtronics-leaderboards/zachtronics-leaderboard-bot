@@ -103,8 +103,14 @@ fun OmSolutionVerifier.getScore(type: OmType): OmScore {
 
 fun createSubmission(
     inputSolData: ByteArray, author: String, allowGifOverwrite: Boolean = false,
-    gif: String? = null, gifData: ByteArray? = null
+    gif: String? = null, gifData: ByteArray? = null, comment: String? = null
 ): OmSubmission {
+    if (author.length > 50) { // allow 2-3 coauthors with sane names, stop soapboxing
+        throw IllegalArgumentException("Author name is too long, use the comment field for comments")
+    }
+    if (comment != null && comment.length > 1000) {
+        throw IllegalArgumentException("Get a hobby, a different one")
+    }
     val solution = try {
         SolutionParser.parse(ByteArrayInputStream(inputSolData).source().buffer())
     } catch (e: Exception) {
@@ -164,6 +170,7 @@ fun createSubmission(
             solutionData,
             allowGifOverwrite,
             gifData,
+            comment?.trim()?.takeIf { it.isNotEmpty() },
         )
     }
 }

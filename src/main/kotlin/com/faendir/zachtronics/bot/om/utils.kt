@@ -30,6 +30,7 @@ import com.faendir.zachtronics.bot.om.model.OmPuzzle
 import com.faendir.zachtronics.bot.om.model.OmRecord
 import com.faendir.zachtronics.bot.repository.CategoryRecord
 import com.faendir.zachtronics.bot.repository.SubmitResult
+import com.faendir.zachtronics.bot.utils.Markdown
 import com.faendir.zachtronics.bot.utils.embedCategoryRecords
 import com.faendir.zachtronics.bot.utils.smartFormat
 import discord4j.core.GatewayDiscordClient
@@ -73,7 +74,8 @@ suspend fun GatewayDiscordClient.notifyOf(submitResult: SubmitResult<OmRecord, O
                         .description(
                             record.toDisplayString(DisplayContext(StringFormat.DISCORD, beatenCategories))
                                     + " was included in the pareto frontier."
-                                    + (if (submitResult.beatenRecords.isNotEmpty()) "\nPreviously:" else "")
+                                    + (if (record.comment != null) "\n**Comment:**\n${Markdown.escape(record.comment)}" else "")
+                                    + (if (submitResult.beatenRecords.isNotEmpty()) "\n**Previously:**" else "")
                         )
                         .embedCategoryRecords(submitResult.beatenRecords, record.puzzle.supportedCategories)
                         .link(record.displayLinkEmbed ?: record.displayLink)
@@ -87,7 +89,8 @@ suspend fun GatewayDiscordClient.notifyOf(submitResult: SubmitResult<OmRecord, O
                         .color(Colors.SUCCESS)
                         .description(
                             record.toDisplayString(DisplayContext(StringFormat.DISCORD, beatenCategories))
-                                    + (if (submitResult.beatenRecords.isNotEmpty()) "\nPreviously:" else "")
+                                    + (if (record.comment != null) "\n**Comment:**\n${Markdown.escape(record.comment)}" else "")
+                                    + (if (submitResult.beatenRecords.isNotEmpty()) "\n**Previously:**" else "")
                         )
                         .embedCategoryRecords(submitResult.beatenRecords, record.puzzle.supportedCategories)
                         .link(record.displayLinkEmbed ?: record.displayLink)
@@ -109,7 +112,8 @@ suspend fun GatewayDiscordClient.notifyOf(submitResult: SubmitResult<OmRecord, O
                     .url(record.puzzle.link)
                     .color(Colors.SUCCESS)
                     .description(
-                        "${record.toDisplayString(DisplayContext(StringFormat.DISCORD, submitResult.oldRecord.categories))} was updated.\nPreviously:"
+                        "${record.toDisplayString(DisplayContext(StringFormat.DISCORD, submitResult.oldRecord.categories))} was updated."
+                        + (if (record.comment != null) "\n**Comment:**\n${Markdown.escape(record.comment)}" else "") + "\n**Previously:**"
                     )
                     .embedCategoryRecords(listOf(submitResult.oldRecord), puzzle.supportedCategories)
                     .link(record.displayLinkEmbed ?: record.displayLink)

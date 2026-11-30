@@ -235,7 +235,9 @@ class OmSolutionRepository(
             val fullCompRes = OmMetrics.FULL_SCORE.partialCompare(submission.score, record.score)
 
             if (fullCompRes == EQUAL) { // candidate is identical to record
-                if (submission.allowGifOverwrite && (submission.displayLink != record.displayLink || submission.gifData != null)) {
+                if (submission.allowGifOverwrite &&
+                    (submission.displayLink != record.displayLink || submission.gifData != null || submission.comment != record.comment)
+                ) {
                     handleBeatenRecord(mRecord, mRecord.categories, mRecord.frontierManifolds)
                     return SubmitResult.Updated(null, null, mRecord.toCategoryRecord())
                 } else {
@@ -403,6 +405,7 @@ class OmSolutionRepository(
             dataLink = createLink(leaderboardScope, puzzle, score),
             dataPath = path,
             lastModified = Clock.System.now(),
+            comment = comment,
         )
         leaderboardFile.outputStream().buffered().use { json.encodeToStream(record, it) }
         leaderboardScope.add(leaderboardFile)

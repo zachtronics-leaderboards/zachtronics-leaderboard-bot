@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023
+ * Copyright (c) 2026
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -38,6 +38,7 @@ data class OmRecordDTO(
     override val solution: String?,
     val categoryIds: List<String>?,
     override val smartFormattedCategories: String?,
+    val comment: String?,
     val lastModified: java.time.Instant?,
 ) : RecordDTO<OmScoreDTO> {
     override val author: String? = null
@@ -55,6 +56,7 @@ fun CategoryRecord<OmRecord, OmCategory>.toDTO() =
         categoryIds = categories.map { it.name },
         smartFormattedCategories = categories.smartFormat(record.puzzle.supportedCategories),
         lastModified = record.lastModified?.toJavaInstant(),
+        comment = record.comment,
     )
 
 fun OmRecord.toDTO() =
@@ -69,6 +71,7 @@ fun OmRecord.toDTO() =
         categoryIds = null,
         smartFormattedCategories = null,
         lastModified = null,
+        comment = comment,
     )
 
 fun emptyRecord(puzzle: OmPuzzle) = OmRecordDTO(
@@ -82,4 +85,5 @@ fun emptyRecord(puzzle: OmPuzzle) = OmRecordDTO(
     categoryIds = null,
     smartFormattedCategories = null,
     lastModified = null,
+    comment = null,
 )

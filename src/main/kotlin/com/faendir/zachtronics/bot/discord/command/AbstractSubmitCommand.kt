@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025
+ * Copyright (c) 2026
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -60,7 +60,7 @@ abstract class AbstractSubmitCommand<C : Category, P : Puzzle<C>, S : Submission
                                 + submission.author.orEmpty(prefix = " by ")
                                 + (if (beatenCategories.isEmpty()) " was included in the pareto frontier." else "")
                                 + (result.message.orEmpty(prefix = "\n"))
-                                + (if (result.beatenRecords.isNotEmpty()) "\nPreviously:" else "")
+                                + (if (result.beatenRecords.isNotEmpty()) "\n**Previously:**" else "")
                     )
                     .embedCategoryRecords(result.beatenRecords, submission.puzzle.supportedCategories)
                     .link(submission.displayLink)
@@ -77,7 +77,7 @@ abstract class AbstractSubmitCommand<C : Category, P : Puzzle<C>, S : Submission
                                 + submission.author.orEmpty(prefix = " by ")
                                 + (" was updated.")
                                 + (result.message.orEmpty(prefix = "\n"))
-                                + ("\nPreviously:")
+                                + ("\n**Previously:**")
                     )
                     .embedCategoryRecords(listOf(result.oldRecord), submission.puzzle.supportedCategories)
                     .link(submission.displayLink)

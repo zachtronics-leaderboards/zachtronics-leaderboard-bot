@@ -152,6 +152,35 @@ class OmSolutionRepositoryTest {
     }
 
     @Test
+    fun `submit and update comment`() {
+        repository.submit(
+            dummyOmSubmission(
+                displayLink = "https://solution.gif",
+                comment = "Initial comment",
+            )
+        )
+
+        expectThat(repository.findCategoryHolders(OmPuzzle.STABILIZED_WATER, true)) {
+            hasSize(1)
+            first().get { record.comment }.isEqualTo("Initial comment")
+        }
+
+        val result = repository.submit(
+            dummyOmSubmission(
+                displayLink = "https://solution.gif",
+                allowGifOverwrite = true,
+                comment = "Updated comment",
+            )
+        )
+
+        expectThat(result).isA<SubmitResult.Updated<OmRecord, OmCategory>>()
+        expectThat(repository.findCategoryHolders(OmPuzzle.STABILIZED_WATER, true)) {
+            hasSize(1)
+            first().get { record.comment }.isEqualTo("Updated comment")
+        }
+    }
+
+    @Test
     fun `submit pareto record`() {
         repository.submit(dummyOmSubmission(OmPuzzle.STABILIZED_WATER, dummyOmScore.copy(cost = 10, cycles = 20, area = 30)))
         repository.submit(dummyOmSubmission(OmPuzzle.STABILIZED_WATER, dummyOmScore.copy(cost = 30, cycles = 20, area = 10)))

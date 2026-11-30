@@ -41,6 +41,7 @@ export default function UploadView() {
     const [gifFile, setGifFile] = useState<File | undefined>(undefined)
     const [gifLink, setGifLink] = useState<string>()
     const [author, setAuthor] = usePersistedState("om-upload-author", Type.String(), "")
+    const [comment, setComment] = useState<string>("")
     const [allowGifOverwrite, setAllowGifOverwrite] = useState<boolean>(false)
     const [error, setError] = useState<string>()
     const [isUploading, setIsUploading] = useState<boolean>(false)
@@ -68,6 +69,7 @@ export default function UploadView() {
         setIsUploading(true)
         const formData = new FormData()
         formData.append("author", author)
+        if (comment.trim()) formData.append("comment", comment.trim())
         formData.append("solution", new Blob([await solutionFile.arrayBuffer()]))
         if (gifFile) {
             formData.append("gifData", new Blob([await gifFile.arrayBuffer()]))
@@ -88,13 +90,18 @@ export default function UploadView() {
             setSolutionFile(undefined)
             setGifFile(undefined)
             setGifLink("")
+            setComment("")
             setSuccessUrl(undefined)
         }
         setIsUploading(false)
     }
 
     return (
-        <div
+        <form
+            onSubmit={(event) => {
+                event.preventDefault()
+                void handleUpload()
+            }}
             style={{
                 display: "flex",
                 alignItems: "center",
@@ -150,10 +157,19 @@ export default function UploadView() {
                         />
                     </Box>
                 </Box>
+                <TextField
+                    id="comment"
+                    label="Comment"
+                    variant="outlined"
+                    fullWidth
+                    multiline
+                    minRows={3}
+                    value={comment}
+                    onChange={(e) => setComment(e.target.value)}
+                />
                 <Button
                     variant="contained"
                     color="primary"
-                    onClick={handleUpload}
                     disabled={isUploading || !solutionFile || !(gifFile || gifLink) || !author}
                     type="submit"
                 >
@@ -186,6 +202,6 @@ export default function UploadView() {
                     )}
                 </Backdrop>
             </Box>
-        </div>
+        </form>
     )
 }

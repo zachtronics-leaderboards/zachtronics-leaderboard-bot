@@ -27,4 +27,5 @@ data class OmSubmission(
 
     val allowGifOverwrite: Boolean = false,
     val gifData: ByteArray? = null,
+    val comment: String? = null,
 ) : Submission<OmCategory, OmPuzzle>

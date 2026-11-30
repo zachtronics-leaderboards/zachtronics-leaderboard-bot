@@ -26,6 +26,7 @@ export default defineConfig({
     proxy: {
       '/': {
         target: 'https://zlbb.faendir.com',
+        // target: 'http://localhost:8080',
         bypass(request) {
           return request.headers['x-zlbb-api'] === 'true' ? undefined : true;
         },

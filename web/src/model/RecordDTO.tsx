@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021
+ * Copyright (c) 2026
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,6 +23,7 @@ export default interface RecordDTO<SCORE> {
     gif?: string
     solution?: string
     smartFormattedCategories?: string
+    comment?: string
 }
 
 export function isStrictlyBetterInMetrics<SCORE>(r1: RecordDTO<SCORE>, r2: RecordDTO<SCORE>, metrics: Metric<SCORE>[]): boolean {

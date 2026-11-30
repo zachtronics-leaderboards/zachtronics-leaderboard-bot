@@ -59,7 +59,10 @@ class OmSubmitCommand(private val repository: OmSolutionRepository, private val 
     private val gifDataOption = CommandOptionBuilder.attachment("gif-data")
         .description("Your solution gif")
         .build()
-    override val options = listOf(solutionOption, allowGifOverwriteOption, gifLinkOption, gifDataOption)
+    private val commentOption = CommandOptionBuilder.string("comment")
+        .description("Optional comment about your solution")
+        .build()
+    override val options = listOf(solutionOption, allowGifOverwriteOption, gifLinkOption, gifDataOption, commentOption)
 
     override val secured: Secured = NotSecured
 
@@ -68,8 +71,9 @@ class OmSubmitCommand(private val repository: OmSolutionRepository, private val 
         val allowGifOverwrite = allowGifOverwriteOption.get(event) ?: false
         val gifLink = gifLinkOption.get(event)
         val gifData = gifDataOption.get(event)?.run { downloadFile(this.url).data }
+        val comment = commentOption.get(event)
 
-        val submission = createSubmission(data, event.user().username, allowGifOverwrite, gifLink, gifData)
+        val submission = createSubmission(data, event.user().username, allowGifOverwrite, gifLink, gifData, comment)
         if (gifLink != null || gifData != null)
             submitToRepository(submission).send(event).awaitSingleOrNull()
         else

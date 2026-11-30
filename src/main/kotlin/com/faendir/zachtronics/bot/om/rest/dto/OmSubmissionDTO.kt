@@ -20,5 +20,6 @@ import org.springframework.web.multipart.MultipartFile
 
 data class OmSubmissionDTO(
     val solution: MultipartFile, val author: String,
-    val allowGifOverwrite: Boolean?, val gif: String?, val gifData: MultipartFile?
+    val allowGifOverwrite: Boolean?, val gif: String?, val gifData: MultipartFile?,
+    val comment: String?,
 )

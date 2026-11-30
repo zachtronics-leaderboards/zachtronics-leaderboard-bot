@@ -132,7 +132,8 @@ class OmController(
             submissionDTO.author,
             allowGifOverwrite = submissionDTO.allowGifOverwrite ?: false,
             gif = submissionDTO.gif,
-            gifData = submissionDTO.gifData?.bytes
+            gifData = submissionDTO.gifData?.bytes,
+            comment = submissionDTO.comment,
         )
         return runBlocking { doSubmit(submission) }
     }

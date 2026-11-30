@@ -52,7 +52,8 @@ fun dummyOmSubmission(
     displayLink: String = "https://no.link",
     data: ByteArray = ByteArray(0),
     allowGifOverwrite: Boolean = false,
-) = OmSubmission(puzzle, score, author, displayLink, data, allowGifOverwrite)
+    comment: String? = null,
+) = OmSubmission(puzzle, score, author, displayLink, data, allowGifOverwrite, comment = comment)
 
 fun omSolutionRepoFor(repo: GitRepository) =
     OmSolutionRepository(repo, mockk(relaxed = true), OmUrlMapper(), mockk(relaxed = true), mockk(relaxed = true))

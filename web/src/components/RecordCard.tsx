@@ -158,7 +158,12 @@ export default function RecordCard(props: RecordCardProps) {
                     <span>No media found</span>
                 </Box>
             )}
-            <CardContent sx={{ userSelect: "text" }}>{props.score}</CardContent>
+            <CardContent sx={{ userSelect: "text" }}>
+                {props.score}
+                {props.record.comment ? (
+                    <Box sx={{ mt: 1, whiteSpace: "pre-wrap" }}>{props.record.comment}</Box>
+                ) : undefined}
+            </CardContent>
 
             <CardActions
                 style={{

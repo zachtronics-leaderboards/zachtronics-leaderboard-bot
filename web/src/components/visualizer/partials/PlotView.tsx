@@ -103,8 +103,10 @@ function SizeAwarePlotView<SCORE, RECORD extends RecordDTO<SCORE>>({
                     recordMap[getPointString(r)]
                         .map(
                             (record) =>
-                                `${record.fullFormattedScore ?? "none"}${record.author ? "<br>by " + record.author : ""}${
-                                    record.smartFormattedCategories ? "<br>" + record.smartFormattedCategories : ""
+                                `${record.fullFormattedScore ?? "none"}${
+                                    record.author ? `<br>by ${record.author}` : ""
+                                }${record.comment ? `<br>${record.comment}` : ""}${
+                                    record.smartFormattedCategories ? `<br>${record.smartFormattedCategories}` : ""
                                 }`,
                         )
                         .join("<br>-----<br>"),

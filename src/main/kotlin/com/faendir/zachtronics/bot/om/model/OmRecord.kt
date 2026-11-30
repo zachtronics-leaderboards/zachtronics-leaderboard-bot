@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024
+ * Copyright (c) 2026
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -37,6 +37,7 @@ data class OmRecord(
     @Serializable(with = PathSerializer::class)
     override val dataPath: Path,
     val lastModified: Instant? = null,
+    val comment: String? = null,
     @Transient val displayLinkEmbed: String? = null,
     @Transient override val author: String? = null
 ) : Record<OmCategory> {
@@ -46,7 +47,9 @@ data class OmRecord(
             StringFormat.DISCORD, StringFormat.REDDIT -> Markdown.fileLinkOrEmpty(dataLink) +
                     Markdown.linkOrText(score.toDisplayString(context), displayLink) +
                     author?.let { Markdown.escape(it) }.orEmpty(prefix = " by ")
-            else -> score.toDisplayString(context) + author.orEmpty(prefix = " by ") + displayLink.orEmpty(prefix = " ")
+            StringFormat.PLAIN_TEXT -> score.toDisplayString(context) + author.orEmpty(prefix = " by ") +
+                    displayLink.orEmpty(prefix = " ")
+            StringFormat.FILE_NAME -> throw NotImplementedError()
         }
     }
 }
