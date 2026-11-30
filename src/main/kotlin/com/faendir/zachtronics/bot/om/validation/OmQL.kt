@@ -34,37 +34,7 @@ import kotlin.math.pow
 
 /**
  * OmQL, the overengineered query language for filtering and selecting Opus Magnum records.
- *
- * **Elements syntax:**
- * - `X`: Select records with the minimum value of metric `X`.
- * - `(XYZ)`: Select records on the Pareto frontier of metrics `X`, `Y`, and `Z`.
- * - `{X=val}`: Select records where the inner expression is true, in this case if metric `X` equals `val`.
- *
- * If no Overlap-related constraint or minimization is specified, `{O=false}` is added automatically.
- *
- * **Metrics syntax:**
- * - `C`/`C@V`/`G@0`/`R@INF`/`B@∞`: Native metrics (see below).
- * - `[A*B]`: Define a custom metric. Can be used anywhere a native metric could, e.g. `{[A+B]<100}` or `[A*B]`.
- * - `"omsim expression"`: Call any valid [Omsim metric](https://events.critelli.technology/static/metrics.html),
- *                         with some restrictions to avoid excessive computation.
- * - `true`/`false`: Boolean constants.
- * - `123`: Numeric constants.
- * - `null`: Value of untracked metrics, like B in production.
- *
- * Metrics are identified by their display names (e.g., `C`, `G`, `A`, `R`, `L`, `I`), common aliases are supported.
- * The measure point can be appended to a metric name to disambiguate them or just because (e.g. `A@INF`, `C@V`)
- * Custom metrics and expressions support the following operators, precedence can be overrided by nesting `[]`:
- * - Logical: `&&`, `||`, `!`
- * - Comparison: `=`/`==`, `!=`, `<`, `>`, `<=`, `>=`
- * - Arithmetic: `+`, `-`, `*`, `/`, `%`, `**`
- * - Functions: `abs/log/exp(x)`, `min/max(a,b)`
- *
- * Examples:
- * - `GC{A<8}`: Among records with minimum Cost then minimum Cycles, filter for Area < 8.
- * - `(C Sum)`: Find the Pareto frontier of Cycles and Sum.
- * - `{[C+G]<500}A@V`: Among records where Cost + Cycles < 500, find the minimum Area.
- * - `[C*G]`: Find the record(s) with the minimum product of Cost and Cycles.
- * - `{"parts of type bonder-speed"=0}H@INF`: Pretend tribonders do not exist, find the minimum Height @INF
+ * See `OmQL.md` for syntax and examples.
  */
 internal class OmQL(possibleMetrics: List<OmMetric<*>>, private val measurePoint: MeasurePoint? = null) {
     companion object {
@@ -205,7 +175,7 @@ internal class OmQL(possibleMetrics: List<OmMetric<*>>, private val measurePoint
                 '{' -> { // {X=val} or {[bool expr]}
                     unloadMetrics()
                     val (foundMetric, end) = parseCustomMetric(query, idx + 1, '}')
-                    elements.add(QueryElement.Constraint(foundMetric.asCustom<Boolean>(context = "Constraint")))
+                    elements.add(QueryElement.Constraint(foundMetric.cast<Boolean>(context = "Constraint")))
                     idx = end
                 }
                 '(' -> { // (AB) as pareto
@@ -232,7 +202,19 @@ internal class OmQL(possibleMetrics: List<OmMetric<*>>, private val measurePoint
             throw IllegalArgumentException("Missing closing ) in query: $query")
         unloadMetrics()
 
-        if (elements.none { qe -> OmMetric.OVERLAP in qe.scoreParts }) {
+        var thinkingAboutOverlap = false
+        for (i in elements.indices) {
+            val element = elements[i]
+            if (element is QueryElement.Min && element.metric == OmMetric.OVERLAP) {
+                // user actually wants to lift restrictions
+                elements[i] = QueryElement.Min(OmMetric.ANYTHING_GOES)
+                thinkingAboutOverlap = true
+            }
+            else if (OmMetric.OVERLAP in element.scoreParts) {
+                thinkingAboutOverlap = true
+            }
+        }
+        if (!thinkingAboutOverlap) {
             elements.addFirst(QueryElement.Constraint(OmMetric.NOVERLAP))
         }
         return elements
@@ -268,7 +250,8 @@ internal class OmQL(possibleMetrics: List<OmMetric<*>>, private val measurePoint
             1 -> return metrics[0] to end
             else -> throw IllegalArgumentException(
                 "Ambiguous metric: ${query.substring(idx, end)}.\n" +
-                        "Try one of: " + metrics.joinToString(", ") { it.displayName + it.measurePoint.displayName }
+                "Try one of: " + metrics.joinToString(", ") { it.displayName + it.measurePoint.displayName } + "\n" +
+                "or use the measure point argument"
             )
         }
         val pp = ParsePosition(idx)
@@ -361,8 +344,9 @@ internal class OmQL(possibleMetrics: List<OmMetric<*>>, private val measurePoint
         METRIC, UNARY_OP, BINARY_OP, FUNCTION_CALL,
     }
 
-    private fun parseCustomMetric(query: String, startIdx: Int, boundary: Char): Pair<OmMetric.Custom<*>, Int> {
+    private fun parseCustomMetric(query: String, startIdx: Int, boundary: Char): Pair<OmMetric<*>, Int> {
         var idx = startIdx
+        var seenOperator = false
         val opStack = ArrayDeque<Callable>()
         val metrics = mutableListOf<OmMetric<*>>()
         val valueStack = ArrayDeque<(OmScore) -> Comparable<*>?>()
@@ -426,8 +410,10 @@ internal class OmQL(possibleMetrics: List<OmMetric<*>>, private val measurePoint
         fun pushOperator(op: Callable?) {
             while (shouldReduce(op))
                 applyOperator(opStack.removeLast())
-            if (op != null)
+            if (op != null) {
+                seenOperator = true
                 opStack.addLast(op)
+            }
         }
 
         fun pushMetric(metric: OmMetric<*>) {
@@ -509,6 +495,10 @@ internal class OmQL(possibleMetrics: List<OmMetric<*>>, private val measurePoint
             throw IllegalArgumentException("Invalid token(s): ${query.substring(idx)}")
         }
 
+        if (!seenOperator) { // this is actually a single metric, unwrap it
+            return metrics.single() to idx + 1
+        }
+
         // final reduction
         pushOperator(null)
 
@@ -543,11 +533,11 @@ internal class OmQL(possibleMetrics: List<OmMetric<*>>, private val measurePoint
         }
     }
 
-    private inline fun <reified T : Comparable<T>> OmMetric.Custom<*>.asCustom(context: String? = null): OmMetric.Custom<T?> {
+    private inline fun <reified T : Comparable<T>> OmMetric<*>.cast(context: String? = null): OmMetric<T?> {
         @Suppress("UNCHECKED_CAST")
         when (val v = getValueFrom(allOnes)) {
             null -> throw IllegalArgumentException("Invalid type: <null>" + (context?.let { " for $it" } ?: ""))
-            is T -> return this as OmMetric.Custom<T?>
+            is T -> return this as OmMetric<T?>
             else -> throw IllegalArgumentException("Invalid type: ${v::class.simpleName}" + (context?.let { " for $it" }
                 ?: ""))
         }

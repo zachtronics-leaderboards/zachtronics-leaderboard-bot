@@ -49,11 +49,11 @@ class OmQLTest {
     }
 
     @Test
-    fun `valid O`() {
+    fun `O rewrite`() {
         val elements = parser.parseQuery("O")
-        expectThat(elements).hasSize(1) // OVERLAP
+        expectThat(elements).hasSize(1)
         expectThat(elements[0]).isA<QueryElement.Min>()
-            .get { metric }.isEqualTo(OVERLAP)
+            .get { metric }.isEqualTo(ANYTHING_GOES)
     }
 
     @Test
