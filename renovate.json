@@ -23,6 +23,18 @@
       ],
       "depNameTemplate": "nodejs",
       "datasourceTemplate": "node-version"
+    },
+    {
+      "customType": "jsonata",
+      "fileFormat": "toml",
+      "managerFilePatterns": [
+        "/^gradle/libs\\.versions\\.toml$/"
+      ],
+      "matchStrings": [
+        "{ \"currentValue\": versions.corepack }"
+      ],
+      "depNameTemplate": "corepack",
+      "datasourceTemplate": "npm"
     }
   ],
   "rangeStrategy": "pin",

@@ -109,6 +109,7 @@ kotlinLombok {
 
 frontend {
     nodeVersion.set(libs.versions.nodejs)
+    corepackVersion.set(libs.versions.corepack)
     nodeInstallDirectory.set(layout.buildDirectory.file("nodejs").get().asFile)
     packageJsonDirectory.set(file("web"))
     assembleScript.set("build")
