@@ -21,7 +21,7 @@
       "matchStrings": [
         "{ \"currentValue\": versions.nodejs }"
       ],
-      "depNameTemplate": "node",
+      "depNameTemplate": "nodejs",
       "datasourceTemplate": "node-version"
     }
   ],
