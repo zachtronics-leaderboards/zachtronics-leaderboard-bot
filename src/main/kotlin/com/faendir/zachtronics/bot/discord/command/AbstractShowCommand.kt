@@ -47,6 +47,7 @@ abstract class AbstractShowCommand<C : Category, P : Puzzle<C>, R : Record<C>> :
                 lines.add("**Full Score**")
                 lines.add(fullScore)
             }
+            lines += extraLines(record)
             SafePlainMessageBuilder()
                 .content(lines.joinToString("\n"))
         } else {
@@ -58,4 +59,5 @@ abstract class AbstractShowCommand<C : Category, P : Puzzle<C>, R : Record<C>> :
     }
 
     abstract fun findPuzzleAndCategory(event: ChatInputInteractionEvent): Pair<P, C>
+    open fun extraLines(record: R): List<String> = emptyList()
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022
+ * Copyright (c) 2026
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -53,5 +53,7 @@ class OmShowCommand(override val repository: OmSolutionRepository) :
             ?: throw IllegalArgumentException("Category ${categories.first().displayName} does not support ${puzzle.displayName}")
         return puzzle to filtered.first()
     }
-}
 
+    override fun extraLines(record: OmRecord): List<String> =
+        record.comment?.let { listOf("**Comment:**", it) } ?: emptyList()
+}
