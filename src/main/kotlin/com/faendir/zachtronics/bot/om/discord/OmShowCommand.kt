@@ -24,6 +24,7 @@ import com.faendir.zachtronics.bot.om.model.OmPuzzle
 import com.faendir.zachtronics.bot.om.model.OmRecord
 import com.faendir.zachtronics.bot.om.omPuzzleOptionBuilder
 import com.faendir.zachtronics.bot.om.repository.OmSolutionRepository
+import com.faendir.zachtronics.bot.utils.Markdown
 import com.faendir.zachtronics.bot.utils.fuzzyMatch
 import discord4j.core.event.domain.interaction.ChatInputInteractionEvent
 import org.springframework.stereotype.Component
@@ -55,5 +56,5 @@ class OmShowCommand(override val repository: OmSolutionRepository) :
     }
 
     override fun extraLines(record: OmRecord): List<String> =
-        record.comment?.let { listOf("**Comment:**", it) } ?: emptyList()
+        record.comment?.let { listOf("**Comment:**", Markdown.escape(it)) } ?: emptyList()
 }

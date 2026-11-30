@@ -94,6 +94,8 @@ class OmQueryCommand(private val repository: OmSolutionRepository, val discordAc
                 if (categories.isNotEmpty())
                     lines.add("**${categories.smartFormat(puzzle.supportedCategories)}**")
                 lines.add(record.toDisplayString(DisplayContext.discord()))
+                if (record.comment != null)
+                    lines.add("**Comment:**").add(Markdown.escape(record.comment))
                 SafePlainMessageBuilder()
                     .content(lines.toString())
             }
