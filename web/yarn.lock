@@ -541,9 +541,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rsbuild/core@npm:2.3.5":
-  version: 2.3.5
-  resolution: "@rsbuild/core@npm:2.3.5"
+"@rsbuild/core@npm:2.3.6":
+  version: 2.3.6
+  resolution: "@rsbuild/core@npm:2.3.6"
   dependencies:
     "@rspack/core": "npm:~2.3.4"
     "@swc/helpers": "npm:^0.5.24"
@@ -554,7 +554,7 @@ __metadata:
       optional: true
   bin:
     rsbuild: ./bin/rsbuild.js
-  checksum: 10c0/5eccdd64d7368054fd8c576bb6ff89caa1fb759def6487caa6ae8d23ff1fcd37d4b16a7bf178b258f467d597464958c9bbe5d07abe74b43cd4379fcff976f2d4
+  checksum: 10c0/07c4d7e44f18263623acf3c22287762cc1acaefc9f72393ee20fc41056f8f9c68e0bddf0c1c8f4e0e1cbfc737cb16ad3e96c73d105be1a5920eb9f210eac3ec5
   languageName: node
   linkType: hard
 
@@ -2605,7 +2605,7 @@ __metadata:
     "@mui/icons-material": "npm:9.6.0"
     "@mui/lab": "npm:9.0.0-beta.11"
     "@mui/material": "npm:9.6.0"
-    "@rsbuild/core": "npm:2.3.5"
+    "@rsbuild/core": "npm:2.3.6"
     "@rsbuild/plugin-react": "npm:2.1.1"
     "@simbathesailor/use-what-changed": "npm:2.0.0"
     "@sinclair/typebox": "npm:0.34.52"
