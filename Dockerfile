@@ -5,7 +5,7 @@ RUN uv pip install --python 3.14 --target=/python -r https://raw.githubuserconte
 RUN uv pip install --python 3.14 --target=/python --no-deps 'schem==0.33.*'
 RUN git clone --depth 1 --branch v1.0 https://github.com/lastcallbbs-community-developers/xbpgh-sim /xbpgh-sim
 RUN git clone --depth 1 --branch v1.0 https://github.com/lastcallbbs-community-developers/chipwizard-sim /chipwizard-sim
-RUN git clone --depth 1 https://github.com/lastcallbbs-community-developers/foodcourt-sim /foodcourt-sim
+RUN git clone --depth 1 --branch v1.1.0 https://github.com/lastcallbbs-community-developers/foodcourt-sim /foodcourt-sim
 WORKDIR /application
 ARG JAR_FILE=build/libs/*.jar
 COPY ${JAR_FILE} application.jar
