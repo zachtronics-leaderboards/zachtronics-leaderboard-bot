@@ -70,6 +70,11 @@ class TestConfiguration(private val gitProperties: GitProperties) {
         return createTestGitRepository("repositories/kz-leaderboard")
     }
 
+    @Bean("msRepository")
+    fun msRepository(): GitRepository {
+        return createTestGitRepository("repositories/ms-leaderboard")
+    }
+
     @Bean("omRepository")
     fun omRepository(): GitRepository {
         return createTestGitRepository("repositories/om-leaderboard")

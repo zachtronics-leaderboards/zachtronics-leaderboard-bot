@@ -21,8 +21,9 @@ enum class Subreddit(val id: String) {
     INFINIFACTORY("infinifactory"),
     KAIZEN("kaizen"),
     LASTCALLBBS("lastcallbbs"),
+    MOLEK_SYNTEZ("moleksyntez"),
     OPUS_MAGNUM("opus_magnum"),
     SHENZHEN_IO("shenzhenIO"),
     SPACECHEM("spacechem"),
-    TIS100("tis100")
+    TIS100("tis100"),
 }

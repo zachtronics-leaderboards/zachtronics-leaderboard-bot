@@ -35,6 +35,7 @@ const FcPuzzleVisualizerView = lazy(() => import("./views/fc/FcPuzzleVisualizerV
 const FpPuzzleVisualizerView = lazy(() => import("./views/fp/FpPuzzleVisualizerView"))
 const IfPuzzleVisualizerView = lazy(() => import("./views/if/IfPuzzleVisualizerView"))
 const KzPuzzleVisualizerView = lazy(() => import("./views/kz/KzPuzzleVisualizerView"))
+const MsPuzzleVisualizerView = lazy(() => import("./views/ms/MsPuzzleVisualizerView"))
 const ScPuzzleVisualizerView = lazy(() => import("./views/sc/ScPuzzleVisualizerView"))
 const SzPuzzleVisualizerView = lazy(() => import("./views/sz/SzPuzzleVisualizerView"))
 const TISPuzzleVisualizerView = lazy(() => import("./views/tis/TISPuzzleVisualizerView"))
@@ -63,6 +64,7 @@ createRoot(document.getElementById("root")!).render(
                         <Route path="fp/:puzzleId" element={<FpPuzzleVisualizerView />} />
                         <Route path="if/:puzzleId" element={<IfPuzzleVisualizerView />} />
                         <Route path="kz/:puzzleId" element={<KzPuzzleVisualizerView />} />
+                        <Route path="ms/:puzzleId" element={<MsPuzzleVisualizerView />} />
                         <Route path="sc/:puzzleId" element={<ScPuzzleVisualizerView />} />
                         <Route path="sz/:puzzleId" element={<SzPuzzleVisualizerView />} />
                         <Route path="tis/:puzzleId" element={<TISPuzzleVisualizerView />} />

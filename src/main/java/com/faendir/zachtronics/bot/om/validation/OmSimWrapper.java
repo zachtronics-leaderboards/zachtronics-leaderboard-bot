@@ -16,12 +16,11 @@
 
 package com.faendir.zachtronics.bot.om.validation;
 
+import com.faendir.zachtronics.bot.validation.JextractShared;
 import com.faendir.zachtronics.bot.validation.NativeLoader;
 
 import java.lang.foreign.*;
 import java.lang.invoke.MethodHandle;
-
-import static java.lang.foreign.ValueLayout.JAVA_BYTE;
 
 /**
  * Omsim FFM wrapper, regenerate if omsim changes its public API via:
@@ -32,7 +31,7 @@ import static java.lang.foreign.ValueLayout.JAVA_BYTE;
  * * add `@SuppressWarnings("all")` (optional)
  */
 @SuppressWarnings("all")
-public class OmSimWrapper {
+public class OmSimWrapper extends JextractShared {
 
     OmSimWrapper() {
         // Should not be called directly
@@ -40,17 +39,6 @@ public class OmSimWrapper {
 
     static final Arena LIBRARY_ARENA = Arena.ofAuto();
     static final SymbolLookup SYMBOL_LOOKUP = NativeLoader.loadLibrary("verify", LIBRARY_ARENA);
-
-    public static final ValueLayout.OfBoolean C_BOOL = ValueLayout.JAVA_BOOLEAN;
-    public static final ValueLayout.OfByte C_CHAR = ValueLayout.JAVA_BYTE;
-    public static final ValueLayout.OfShort C_SHORT = ValueLayout.JAVA_SHORT;
-    public static final ValueLayout.OfInt C_INT = ValueLayout.JAVA_INT;
-    public static final ValueLayout.OfLong C_LONG_LONG = ValueLayout.JAVA_LONG;
-    public static final ValueLayout.OfFloat C_FLOAT = ValueLayout.JAVA_FLOAT;
-    public static final ValueLayout.OfDouble C_DOUBLE = ValueLayout.JAVA_DOUBLE;
-    public static final AddressLayout C_POINTER = ValueLayout.ADDRESS.withTargetLayout(
-        MemoryLayout.sequenceLayout(java.lang.Long.MAX_VALUE, JAVA_BYTE));
-    public static final ValueLayout.OfLong C_LONG = ValueLayout.JAVA_LONG;
 
     private static class verifier_find_puzzle_name_in_solution_bytes {
         public static final FunctionDescriptor DESC = FunctionDescriptor.of(

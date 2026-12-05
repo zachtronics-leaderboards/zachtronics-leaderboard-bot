@@ -155,7 +155,7 @@ public abstract class AbstractSolutionRepository<C extends Enum<C> & CategoryJav
     /** Allow same-score changes if you bring a display link or you are the original author and don't regress the display link state */
     protected boolean allowedSameScoreUpdate(Sol candidate, Sol solution) {
         return candidate.getDisplayLink() != null ||
-               (candidate.getAuthor().equals(solution.getAuthor()) && solution.getDisplayLink() == null);
+               (Objects.equals(candidate.getAuthor(), solution.getAuthor()) && solution.getDisplayLink() == null);
     }
 
     protected void removeOrReplaceFromIndex(Sol candidate, Sol solution, ListIterator<Sol> it) {

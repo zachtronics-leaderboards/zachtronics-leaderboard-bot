@@ -43,9 +43,9 @@ Add the push webhook:
 #### Project
 
 * Add to the `GitConfiguration` class.
-* Add skeleton to `test/resources`, and add to the `TestConfiguration` class for tests.
+* Add skeleton to `src/test/resources`, and add to the `TestConfiguration` class for tests.
 * Create a submit test that exercises the sim
-* Update `/Readme.md` with the new game
+* Update `Readme.md` with the new game
 
 #### Repo
 
@@ -54,7 +54,7 @@ Fill levels with the `initLeaderboard()` test.
 
 ### Docker
 
-Add simulator (if any) to `/Dockerfile`
+Add simulator (if any) to `Dockerfile` or `build.gradle.kts`
 
 ### FE
 

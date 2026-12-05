@@ -151,11 +151,14 @@ val downloadLibraries = tasks.register<Download>("downloadLibraries") {
     val os = OperatingSystem.current()
     val omsimLib = os.getSharedLibraryName("verify")
     val tisLib = os.getSharedLibraryName("TIS100")
+    val molekLib = os.getSharedLibraryName("moleksimlatz")
     src(
         listOf(
             "https://github.com/ianh/omsim/releases/download/libverify-${os.familyName}-x86_64/$omsimLib",
             "https://github.com/killerbee13/TIS-100-CXX/releases/latest/download/$tisLib",
-//            "file:///home/andreas/Progetti/tis100/TIS-100-CXX/build/$tisLib",
+//            "file:///home/as/Progetti/tis100/TIS-100-CXX/build/$tisLib",
+            "https://github.com/18111398/molek-simlatz/releases/latest/download/$molekLib",
+//            "file:///home/as/Progetti/molek_syntez/molek-simlatz/$molekLib",
         )
     )
     dest(layout.buildDirectory.dir("downloaded/"))

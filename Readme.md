@@ -10,6 +10,7 @@ Currently included:
  - [TIS-100](https://www.zachtronics.com/tis-100/)
  - [Shenzhen I/O](https://www.zachtronics.com/shenzhen-io/)
  - [Exapunks](https://www.zachtronics.com/exapunks/)
+ - [Molek Syntez](https://www.zachtronics.com/molek-syntez/)
  - [Last Call BBS](https://www.zachtronics.com/last-call-bbs/)
  - [Kaizen](https://coincidence.games/kaizen/)
  

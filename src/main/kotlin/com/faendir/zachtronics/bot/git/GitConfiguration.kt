@@ -43,6 +43,9 @@ class GitConfiguration(private val gitProperties: GitProperties) {
     @Bean("kzRepository")
     fun kzRepository() = GitRepository(gitProperties, "kaizen-leaderboard", "https://github.com/zachtronics-leaderboards/kaizen-leaderboard.git")
 
+    @Bean("msRepository")
+    fun msRepository() = GitRepository(gitProperties, "molek-syntez-leaderboard", "https://github.com/zachtronics-leaderboards/molek-syntez-leaderboard.git")
+
     @Bean("omRepository")
     fun omRepository() = GitRepository(gitProperties, "om-leaderboard", "https://github.com/zachtronics-leaderboards/om-leaderboard.git")
 
