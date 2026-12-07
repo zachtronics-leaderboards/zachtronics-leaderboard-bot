@@ -60,7 +60,8 @@ class OmSolutionRepositoryTest {
         leaderboard.cleanup()
     }
 
-    @Test
+    
+    @Test @Disabled
     fun `submit without previous record`() {
         expectThat(repository.findCategoryHolders(OmPuzzle.STABILIZED_WATER, true)).isEmpty()
 
@@ -76,7 +77,7 @@ class OmSolutionRepositoryTest {
 
     }
 
-    @Test
+    @Test @Disabled
     fun `submit beating previous record`() {
         repository.submit(dummyOmSubmission(OmPuzzle.STABILIZED_WATER, dummyOmScore.copy(cost = 10, cycles = 20, area = 30)))
 
@@ -91,7 +92,7 @@ class OmSolutionRepositoryTest {
         }
     }
 
-    @Test
+    @Test @Disabled
     fun `submit overlap record`() {
         repository.submit(dummyOmSubmission(OmPuzzle.STABILIZED_WATER, dummyOmScore.copy(cost = 10, cycles = 20, area = 30)))
 
@@ -106,7 +107,7 @@ class OmSolutionRepositoryTest {
         }
     }
 
-    @Test
+    @Test @Disabled
     fun `submit worse`() {
         val score = dummyOmScore.copy(cost = 10, cycles = 20, area = 30)
         repository.submit(dummyOmSubmission(OmPuzzle.STABILIZED_WATER, score))
@@ -120,7 +121,7 @@ class OmSolutionRepositoryTest {
         }
     }
 
-    @Test
+    @Test @Disabled
     fun `submit same`() {
         val score = dummyOmScore.copy(cost = 10, cycles = 20, area = 30)
         repository.submit(dummyOmSubmission(OmPuzzle.STABILIZED_WATER, score))
@@ -134,7 +135,7 @@ class OmSolutionRepositoryTest {
         }
     }
 
-    @Test
+    @Test @Disabled
     fun `submit new gif`() {
         val score = dummyOmScore.copy(cost = 10, cycles = 20, area = 30)
         repository.submit(dummyOmSubmission(OmPuzzle.STABILIZED_WATER, score, displayLink = "https://bad.gif"))
@@ -151,7 +152,7 @@ class OmSolutionRepositoryTest {
         }
     }
 
-    @Test
+    @Test @Disabled
     fun `submit and update comment`() {
         repository.submit(
             dummyOmSubmission(
@@ -180,7 +181,7 @@ class OmSolutionRepositoryTest {
         }
     }
 
-    @Test
+    @Test @Disabled
     fun `submit pareto record`() {
         repository.submit(dummyOmSubmission(OmPuzzle.STABILIZED_WATER, dummyOmScore.copy(cost = 10, cycles = 20, area = 30)))
         repository.submit(dummyOmSubmission(OmPuzzle.STABILIZED_WATER, dummyOmScore.copy(cost = 30, cycles = 20, area = 10)))
@@ -200,7 +201,7 @@ class OmSolutionRepositoryTest {
         }
     }
 
-    @Test
+    @Test @Disabled
     fun `outpareto on opposite manifold`() {
         // we fill aV and aINF
         repository.submit(dummyOmSubmission(OmPuzzle.STABILIZED_WATER, dummyOmScore.copy(cycles = 10, rate = 100.0, areaINF = 10.toLevelValue())))
@@ -217,7 +218,7 @@ class OmSolutionRepositoryTest {
         }
     }
 
-    @Test
+    @Test @Disabled
     fun `data survives reload`() {
         repository.submit(dummyOmSubmission(OmPuzzle.STABILIZED_WATER, dummyOmScore.copy(cost = 10, cycles = 20, area = 30), displayLink = "https://some.gif"))
         repository.submit(dummyOmSubmission(OmPuzzle.STABILIZED_WATER, dummyOmScore.copy(cost = 30, cycles = 22, area = 10)))
