@@ -47,7 +47,7 @@ enum class DiscordUser(val id: Long, val getSpecialEmoji: (Guild?) -> Emoji? = {
 
     companion object {
         @JvmField
-        val BOT_OWNERS = setOf(F43ND1R, IEEE12345)
+        val BOT_OWNERS = setOf(F43ND1R, IEEE12345, RP0)
         val OM_LB_ADMINS = BOT_OWNERS + setOf(BIGGIE, GRIMMY, RP0, PANIC, SYX, CRAZYBOT27)
     }
 }
