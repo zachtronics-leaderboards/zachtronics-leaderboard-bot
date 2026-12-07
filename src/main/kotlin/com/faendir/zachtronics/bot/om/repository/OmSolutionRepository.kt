@@ -133,6 +133,7 @@ class OmSolutionRepository(
     }
 
     override fun submit(submission: OmSubmission): SubmitResult<OmRecord, OmCategory> {
+        throw Exception("Submission is disabled.")
         if (submission.displayLink == null && submission.gifData == null)
             throw IllegalArgumentException("Must provide a gif link or file")
         if (submission.displayLink != null) {
