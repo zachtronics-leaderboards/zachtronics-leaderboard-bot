@@ -22,6 +22,7 @@ import com.faendir.zachtronics.bot.discord.command.option.CommandOptionBuilder
 import com.faendir.zachtronics.bot.discord.command.option.displayLinkOptionBuilder
 import com.faendir.zachtronics.bot.discord.command.security.NotSecured
 import com.faendir.zachtronics.bot.discord.command.security.Secured
+import com.faendir.zachtronics.bot.discord.command.security.TrustedLeaderboardPosterRoleSecured
 import com.faendir.zachtronics.bot.discord.embed.MultiMessageSafeEmbedMessageBuilder
 import com.faendir.zachtronics.bot.model.DisplayContext
 import com.faendir.zachtronics.bot.om.OmQualifier
@@ -64,7 +65,7 @@ class OmSubmitCommand(private val repository: OmSolutionRepository, private val 
         .build()
     override val options = listOf(solutionOption, allowGifOverwriteOption, gifLinkOption, gifDataOption, commentOption)
 
-    override val secured: Secured = NotSecured
+    override val secured: Secured = TrustedLeaderboardPosterRoleSecured
 
     override fun handle(event: ChatInputInteractionEvent) = mono {
         val data = downloadFile(solutionOption.get(event).url).data

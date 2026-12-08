@@ -121,22 +121,22 @@ class OmController(
             ?.record?.dataPath?.readBytes()
             ?: throw ResponseStatusException(HttpStatus.NOT_FOUND, "Record $recordId not found.")
 
-    @PostMapping(path = ["/submit"], consumes = [MediaType.MULTIPART_FORM_DATA_VALUE], produces = [MediaType.APPLICATION_JSON_VALUE])
-    fun submit(@ModelAttribute submissionDTO: OmSubmissionDTO): OmSubmitResultDTO {
-        if (submissionDTO.gif != null && !isValidLink(submissionDTO.gif))
-            throw ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid gif URL")
-        if (submissionDTO.gif == null && submissionDTO.gifData == null)
-            throw ResponseStatusException(HttpStatus.BAD_REQUEST, "no gif")
-        val submission = createSubmission(
-            submissionDTO.solution.bytes,
-            submissionDTO.author,
-            allowGifOverwrite = submissionDTO.allowGifOverwrite ?: false,
-            gif = submissionDTO.gif,
-            gifData = submissionDTO.gifData?.bytes,
-            comment = submissionDTO.comment,
-        )
-        return runBlocking { doSubmit(submission) }
-    }
+//    @PostMapping(path = ["/submit"], consumes = [MediaType.MULTIPART_FORM_DATA_VALUE], produces = [MediaType.APPLICATION_JSON_VALUE])
+//    fun submit(@ModelAttribute submissionDTO: OmSubmissionDTO): OmSubmitResultDTO {
+//        if (submissionDTO.gif != null && !isValidLink(submissionDTO.gif))
+//            throw ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid gif URL")
+//        if (submissionDTO.gif == null && submissionDTO.gifData == null)
+//            throw ResponseStatusException(HttpStatus.BAD_REQUEST, "no gif")
+//        val submission = createSubmission(
+//            submissionDTO.solution.bytes,
+//            submissionDTO.author,
+//            allowGifOverwrite = submissionDTO.allowGifOverwrite ?: false,
+//            gif = submissionDTO.gif,
+//            gifData = submissionDTO.gifData?.bytes,
+//            comment = submissionDTO.comment,
+//        )
+//        return runBlocking { doSubmit(submission) }
+//    }
 
     /** game calls this every time a level is solved */
     @PostMapping(path = ["/game-api/{user}/solved"], consumes = [MediaType.APPLICATION_FORM_URLENCODED_VALUE])
