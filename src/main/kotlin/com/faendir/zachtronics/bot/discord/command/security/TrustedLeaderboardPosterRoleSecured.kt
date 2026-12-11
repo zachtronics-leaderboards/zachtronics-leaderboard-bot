@@ -16,10 +16,13 @@
 
 package com.faendir.zachtronics.bot.discord.command.security
 
+import discord4j.common.util.Snowflake
 import discord4j.core.event.domain.interaction.InteractionCreateEvent
+
+private val LEADERBOARD_POSTER_ROLE = Snowflake.of(748170159319023688)
 
 object TrustedLeaderboardPosterRoleSecured : Secured {
     override fun hasExecutionPermission(event: InteractionCreateEvent): Boolean {
-        return event.interaction.member.orElse(null)?.roles?.any { it.name == "leaderboard poster" }?.block() ?: false
+        return event.interaction.member.orElse(null)?.roleIds?.contains(LEADERBOARD_POSTER_ROLE) ?: false
     }
 }
