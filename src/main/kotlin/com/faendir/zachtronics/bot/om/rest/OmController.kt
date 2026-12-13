@@ -144,23 +144,23 @@ class OmController(
         return "This leaderboard only accepts submissions with gifs."
     }
 
-    /** game calls this every time a gif is recorded */
-    @OptIn(ExperimentalEncodingApi::class)
-    @PostMapping(path = ["/game-api/{user}/recorded"], consumes = [MediaType.APPLICATION_FORM_URLENCODED_VALUE])
-    fun recorded(@PathVariable user: String, @RequestParam solution: ByteArray, @RequestParam gif: ByteArray): String {
-        gameUploadScope.launch {
-            try {
-                withTimeout(15.minutes) {
-                    val submission = createSubmission(Base64.decode(solution), user, gifData = Base64.decode(gif))
-                    val result = doSubmit(submission)
-                    logger.info("Received game api submission for ${submission.puzzle.name} from $user. Result: $result")
-                }
-            } catch (e: Exception) {
-                logger.warn("Bad game api submission from $user", e)
-            }
-        }
-        return "Thank you for your submission. It is being processed asynchronously."
-    }
+//    /** game calls this every time a gif is recorded */
+//    @OptIn(ExperimentalEncodingApi::class)
+//    @PostMapping(path = ["/game-api/{user}/recorded"], consumes = [MediaType.APPLICATION_FORM_URLENCODED_VALUE])
+//    fun recorded(@PathVariable user: String, @RequestParam solution: ByteArray, @RequestParam gif: ByteArray): String {
+//        gameUploadScope.launch {
+//            try {
+//                withTimeout(15.minutes) {
+//                    val submission = createSubmission(Base64.decode(solution), user, gifData = Base64.decode(gif))
+//                    val result = doSubmit(submission)
+//                    logger.info("Received game api submission for ${submission.puzzle.name} from $user. Result: $result")
+//                }
+//            } catch (e: Exception) {
+//                logger.warn("Bad game api submission from $user", e)
+//            }
+//        }
+//        return "Thank you for your submission. It is being processed asynchronously."
+//    }
 
     private suspend fun doSubmit(submission: OmSubmission): OmSubmitResultDTO {
         val result = repository.submit(submission)
