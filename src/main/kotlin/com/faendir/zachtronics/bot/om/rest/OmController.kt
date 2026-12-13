@@ -114,12 +114,12 @@ class OmController(
         return repository.find(puzzle, category)?.withCategory(category)?.toDTO()
     }
 
-    @GetMapping("puzzle/{puzzleId}/record/{recordId}/file")
-    fun getRecordFile(@PathVariable puzzleId: String, @PathVariable recordId: String): ByteArray =
-        repository.findCategoryHolders(findPuzzle(puzzleId), includeFrontier = true)
-            .find { recordId == it.record.id }
-            ?.record?.dataPath?.readBytes()
-            ?: throw ResponseStatusException(HttpStatus.NOT_FOUND, "Record $recordId not found.")
+//    @GetMapping("puzzle/{puzzleId}/record/{recordId}/file")
+//    fun getRecordFile(@PathVariable puzzleId: String, @PathVariable recordId: String): ByteArray =
+//        repository.findCategoryHolders(findPuzzle(puzzleId), includeFrontier = true)
+//            .find { recordId == it.record.id }
+//            ?.record?.dataPath?.readBytes()
+//            ?: throw ResponseStatusException(HttpStatus.NOT_FOUND, "Record $recordId not found.")
 
 //    @PostMapping(path = ["/submit"], consumes = [MediaType.MULTIPART_FORM_DATA_VALUE], produces = [MediaType.APPLICATION_JSON_VALUE])
 //    fun submit(@ModelAttribute submissionDTO: OmSubmissionDTO): OmSubmitResultDTO {
