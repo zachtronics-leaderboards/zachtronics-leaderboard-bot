@@ -96,17 +96,17 @@ public class TISController implements GameRestController<GroupDTO, TISPuzzleDTO,
             return null;
     }
 
-    @PostMapping(path = "/submit", consumes = MediaType.MULTIPART_FORM_DATA_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public Object submit(@ModelAttribute TISSubmissionDTO submissionDTO) throws IOException {
-        if (submissionDTO.getImage() != null && !UtilsKt.isValidLink(submissionDTO.getImage()))
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid image link");
-        TISPuzzle puzzle = findPuzzle(submissionDTO.getPuzzleId());
-        String data = new String(submissionDTO.getData().getBytes());
-        TISSubmission submission = TISSubmission.fromData(data, puzzle, submissionDTO.getAuthor(), submissionDTO.getImage());
-
-        SubmitResult<TISRecord, TISCategory> result = repository.submit(submission);
-        return Map.of("result", SubmitResultTypeKt.toType(result), "data", result);
-    }
+//    @PostMapping(path = "/submit", consumes = MediaType.MULTIPART_FORM_DATA_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+//    public Object submit(@ModelAttribute TISSubmissionDTO submissionDTO) throws IOException {
+//        if (submissionDTO.getImage() != null && !UtilsKt.isValidLink(submissionDTO.getImage()))
+//            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid image link");
+//        TISPuzzle puzzle = findPuzzle(submissionDTO.getPuzzleId());
+//        String data = new String(submissionDTO.getData().getBytes());
+//        TISSubmission submission = TISSubmission.fromData(data, puzzle, submissionDTO.getAuthor(), submissionDTO.getImage());
+//
+//        SubmitResult<TISRecord, TISCategory> result = repository.submit(submission);
+//        return Map.of("result", SubmitResultTypeKt.toType(result), "data", result);
+//    }
 
     private static TISPuzzle findPuzzle(String puzzleId) {
         return Arrays.stream(TISPuzzle.values())

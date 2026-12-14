@@ -20,6 +20,7 @@ import com.faendir.zachtronics.bot.discord.command.AbstractSubmitCommand;
 import com.faendir.zachtronics.bot.discord.command.option.CommandOption;
 import com.faendir.zachtronics.bot.discord.command.security.NotSecured;
 import com.faendir.zachtronics.bot.discord.command.security.Secured;
+import com.faendir.zachtronics.bot.discord.command.security.TrustedLeaderboardPosterRoleSecured;
 import com.faendir.zachtronics.bot.tis.TISQualifier;
 import com.faendir.zachtronics.bot.tis.model.TISCategory;
 import com.faendir.zachtronics.bot.tis.model.TISPuzzle;
@@ -47,7 +48,7 @@ public class TISSubmitCommand extends AbstractSubmitCommand<TISCategory, TISPuzz
     @Getter
     private final List<CommandOption<?, ?>> options = List.of(solutionOption, authorOption, puzzleOption, imageOption);
     @Getter
-    private final Secured secured = NotSecured.INSTANCE;
+    private final Secured secured = TrustedLeaderboardPosterRoleSecured.INSTANCE;
     @Getter
     private final TISSolutionRepository repository;
 
