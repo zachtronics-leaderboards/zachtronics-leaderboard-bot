@@ -31,7 +31,7 @@
         "@types/d3-format": "3.0.4",
         "@types/jest": "30.0.0",
         "@types/node": "26.6.12",
-        "@types/plotly.js": "3.0.15",
+        "@types/plotly.js": "3.0.16",
         "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
         "@types/react-plotly.js": "2.6.4",
@@ -40,7 +40,7 @@
         "source-map-explorer": "2.5.3"
     },
     "resolutions": {
-        "@types/plotly.js": "3.0.15"
+        "@types/plotly.js": "3.0.16"
     },
     "scripts": {
         "start": "rsbuild dev",
