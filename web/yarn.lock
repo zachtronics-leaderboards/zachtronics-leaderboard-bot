@@ -2019,9 +2019,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-dropzone@npm:20.2.2":
-  version: 20.2.2
-  resolution: "react-dropzone@npm:20.2.2"
+"react-dropzone@npm:20.2.3":
+  version: 20.2.3
+  resolution: "react-dropzone@npm:20.2.3"
   dependencies:
     attr-accept: "npm:^4.0.1"
     file-selector: "npm:^5.0.3"
@@ -2031,7 +2031,7 @@ __metadata:
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10c0/9ccb96bf4bc0e118e964dee92e9d75a56e6b6b7f5d7e48e9ce4761c896adcab1d3d54c168371a555dfb987ae6151a46502e1ad20886fd4e02c09eaa96b10f740
+  checksum: 10c0/84853581b7f44b043fc49eeaae5ef84b8539a044cd55e7b46e49d79aa179f156eec6a847cb0c202683839d4f1ae335cc4482c7efe84f691f445573f23379c067
   languageName: node
   linkType: hard
 
@@ -2598,7 +2598,7 @@ __metadata:
     react: "npm:19.3.1"
     react-cool-dimensions: "npm:3.0.1"
     react-dom: "npm:19.3.1"
-    react-dropzone: "npm:20.2.2"
+    react-dropzone: "npm:20.2.3"
     react-intersection-observer: "npm:11.0.1"
     react-plotly.js: "npm:4.1.0"
     react-router-dom: "npm:7.18.7"
