@@ -22,7 +22,7 @@
         "react-intersection-observer": "11.0.1",
         "react-plotly.js": "4.1.0",
         "react-router-dom": "7.18.7",
-        "typescript": "7.0.2"
+        "typescript": "7.1.2"
     },
     "devDependencies": {
         "@rsbuild/core": "2.3.10",
