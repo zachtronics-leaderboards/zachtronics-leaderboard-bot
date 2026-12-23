@@ -36,7 +36,7 @@
         "@types/react-dom": "19.3.0",
         "@types/react-plotly.js": "2.6.4",
         "prettier": "3.10.3",
-        "rimraf": "6.1.5",
+        "rimraf": "6.1.6",
         "source-map-explorer": "2.5.3"
     },
     "resolutions": {
